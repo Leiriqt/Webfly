@@ -1,0 +1,80 @@
+@media (max-width: 768px) {
+    .container { 
+        padding: 10px; 
+    }
+    
+    .content { 
+        padding: 15px; 
+    }
+    
+    .nav-buttons { 
+        gap: 8px; 
+    }
+    
+    .nav-btn { 
+        padding: 8px 15px; 
+    }
+    
+    .memory-grid { 
+        grid-template-columns: repeat(4, minmax(60px, 80px)); 
+    }
+    
+    .subjects-grid { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .game-options { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .lesson-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .lesson-item > div {
+        width: 100%;
+    }
+    
+    .lesson-item .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .memory-grid { 
+        grid-template-columns: repeat(3, 70px); 
+    }
+    
+    header h1 {
+        font-size: 1.5em;
+    }
+    
+    .nav-btn {
+        font-size: 0.85em;
+        padding: 8px 12px;
+    }
+    
+    .subject-card {
+        padding: 20px;
+    }
+    
+    .game-score {
+        font-size: 1.5em;
+    }
+    
+    .flashcard {
+        padding: 20px;
+        min-height: 250px;
+    }
+    
+    .word-scramble-input {
+        width: 100%;
+    }
+}

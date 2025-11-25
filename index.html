@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Learning Hub - Educational Platform</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎓 Teen Learning Hub</h1>
+            <p>Matuto, Mag-enjoy, Mag-excel!</p>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showPage('subjects')">📚 Subjects</button>
+                <button class="nav-btn" onclick="showPage('games')">🎮 Games</button>
+                <button class="nav-btn" onclick="showPage('flashcards')">🃏 Flashcards</button>
+                <button class="nav-btn" onclick="showPage('bookmarks')">⭐ Bookmarks</button>
+                <button class="nav-btn" onclick="showPage('progress')">🏆 Progress</button>
+            </div>
+        </header>
+        
+        <!-- Home Page -->
+        <div id="homePage" class="content">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Maligayang Pagdating!</h2>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #555;">
+                Ang Teen Learning Hub ay isang interactive na educational platform na specially designed para sa mga high school students. Dito, makakakita ka ng iba't ibang subjects mula sa Junior at Senior High School curriculum.
+            </p>
+            <div style="margin-top: 30px;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">Features:</h3>
+                <div style="display: grid; gap: 10px;">
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        ✅ <strong>Comprehensive Lessons</strong> - Detailed explanations ng bawat topic
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        ✅ <strong>Interactive Quizzes</strong> - Test your knowledge at mag-practice
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        ✅ <strong>Educational Games</strong> - Math Challenge, Memory Game, Word Scramble, at marami pa!
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        ✅ <strong>Flashcards</strong> - Review terms and definitions quickly
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        ✅ <strong>Progress Tracking</strong> - Monitor your learning journey
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        ✅ <strong>Achievements System</strong> - Unlock badges and rewards
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn" onclick="showPage('subjects')" style="font-size: 1.2em; padding: 15px 40px;">
+                    Simulan ang Pag-aaral! 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- Subjects Page -->
+        <div id="subjectsPage" class="content hidden">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Pumili ng Subject</h2>
+            <input type="text" class="search-bar" id="searchInput" placeholder="🔍 Search subjects or lessons..." oninput="searchContent(this.value)">
+            <div id="subjectsGrid" class="subjects-grid"></div>
+        </div>
+
+        <!-- Games Page -->
+        <div id="gamesPage" class="content hidden">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Educational Games 🎮</h2>
+            <div class="subjects-grid">
+                <div class="subject-card" onclick="startGame('math')">
+                    <div class="subject-icon">🧮</div>
+                    <h3>Math Challenge</h3>
+                    <p>Test your calculation speed!</p>
+                </div>
+                <div class="subject-card" onclick="startGame('vocabulary')">
+                    <div class="subject-icon">📚</div>
+                    <h3>Vocabulary Master</h3>
+                    <p>Build your word power!</p>
+                </div>
+                <div class="subject-card" onclick="startGame('memory')">
+                    <div class="subject-icon">🧠</div>
+                    <h3>Memory Match</h3>
+                    <p>Match pairs and boost memory!</p>
+                </div>
+                <div class="subject-card" onclick="startGame('scramble')">
+                    <div class="subject-icon">🔤</div>
+                    <h3>Word Scramble</h3>
+                    <p>Unscramble the words!</p>
+                </div>
+                <div class="subject-card" onclick="startGame('typing')">
+                    <div class="subject-icon">⌨️</div>
+                    <h3>Typing Speed</h3>
+                    <p>Improve your typing skills!</p>
+                </div>
+                <div class="subject-card" onclick="startGame('trivia')">
+                    <div class="subject-icon">❓</div>
+                    <h3>General Trivia</h3>
+                    <p>Test your general knowledge!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards Page -->
+        <div id="flashcardsPage" class="content hidden">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Flashcards 🃏</h2>
+            <p style="margin-bottom: 20px;">Click on the card to flip it!</p>
+            <div style="text-align: center;">
+                <select id="flashcardSubject" onchange="loadFlashcards()" style="padding: 10px; border-radius: 8px; border: 2px solid #667eea; font-size: 1.1em; margin-bottom: 20px;">
+                    <option value="">Select a subject...</option>
+                    <option value="math">Mathematics</option>
+                    <option value="science">Science</option>
+                    <option value="english">English</option>
+                    <option value="filipino">Filipino</option>
+                </select>
+            </div>
+            <div id="flashcardContainer" style="min-height: 400px;">
+                <p style="text-align: center; color: #666; padding: 40px;">Please select a subject to start studying!</p>
+            </div>
+        </div>
+
+        <!-- Bookmarks Page -->
+        <div id="bookmarksPage" class="content hidden">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Your Bookmarks ⭐</h2>
+            <div id="bookmarksContainer">
+                <p style="text-align: center; color: #666; padding: 40px;">No bookmarks yet. Start bookmarking your favorite lessons!</p>
+            </div>
+        </div>
+
+        <!-- Progress Page -->
+        <div id="progressPage" class="content hidden">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Your Progress 🏆</h2>
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                <div class="stat-card">
+                    <h4 style="color: #667eea;">Quizzes Taken: <span id="quizzesTaken">0</span></h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress" style="width: 0%">0%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4 style="color: #667eea;">Games Played: <span id="gamesPlayed">0</span></h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="gameProgress" style="width: 0%">0%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4 style="color: #667eea;">Total Score: <span id="totalScore">0</span> points</h4>
+                </div>
+                <div class="stat-card">
+                    <h4 style="color: #667eea;">Lessons Completed: <span id="lessonsCompleted">0</span></h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="lessonProgress" style="width: 0%">0%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4 style="color: #667eea;">Study Streak: <span id="studyStreak">0</span> days 🔥</h4>
+                </div>
+            </div>
+
+            <h3 style="color: #667eea; margin: 30px 0 20px;">Achievements 🏅</h3>
+            <div class="achievements-grid">
+                <div class="achievement-badge" id="achievement1">
+                    <div class="achievement-icon">🎯</div>
+                    <h4>First Quiz</h4>
+                    <p style="font-size: 0.9em; color: #666;">Complete your first quiz</p>
+                </div>
+                <div class="achievement-badge" id="achievement2">
+                    <div class="achievement-icon">🎮</div>
+                    <h4>Game Master</h4>
+                    <p style="font-size: 0.9em; color: #666;">Play 5 games</p>
+                </div>
+                <div class="achievement-badge" id="achievement3">
+                    <div class="achievement-icon">📚</div>
+                    <h4>Bookworm</h4>
+                    <p style="font-size: 0.9em; color: #666;">Bookmark 5 lessons</p>
+                </div>
+                <div class="achievement-badge" id="achievement4">
+                    <div class="achievement-icon">💯</div>
+                    <h4>Perfect Score</h4>
+                    <p style="font-size: 0.9em; color: #666;">Get 100% on any quiz</p>
+                </div>
+                <div class="achievement-badge" id="achievement5">
+                    <div class="achievement-icon">🔥</div>
+                    <h4>Hot Streak</h4>
+                    <p style="font-size: 0.9em; color: #666;">Study for 7 days straight</p>
+                </div>
+                <div class="achievement-badge" id="achievement6">
+                    <div class="achievement-icon">⭐</div>
+                    <h4>All-Star</h4>
+                    <p style="font-size: 0.9em; color: #666;">Complete 10 lessons</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Detail Page -->
+        <div id="subjectDetailPage" class="content hidden">
+            <button class="back-btn" onclick="showPage('subjects')">← Bumalik</button>
+            <h2 id="subjectTitle" style="color: #667eea; margin-bottom: 20px;"></h2>
+            <div id="lessonsContainer" class="lessons-list"></div>
+        </div>
+
+        <!-- Lesson Detail Page -->
+        <div id="lessonDetailPage" class="content hidden">
+            <button class="back-btn" onclick="backToSubject()">← Bumalik sa Lessons</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <h2 id="lessonTitle" style="color: #667eea; margin-bottom: 10px;"></h2>
+                <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()">⭐ Bookmark</button>
+            </div>
+            <div id="lessonContent" class="lesson-content"></div>
+            <div class="study-notes">
+                <h4 style="margin-bottom: 10px;">📝 Your Study Notes:</h4>
+                <textarea id="studyNotesInput" style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid #667eea; min-height: 100px;" placeholder="Type your notes here..."></textarea>
+                <button class="btn" onclick="saveNotes()" style="margin-top: 10px;">Save Notes</button>
+            </div>
+            <div style="margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn" onclick="startQuiz()">📝 Take Quiz</button>
+                <button class="btn btn-secondary" onclick="printLesson()">🖨️ Print Lesson</button>
+                <button class="btn btn-secondary" onclick="markComplete()">✅ Mark Complete</button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quizPage" class="content hidden">
+            <button class="back-btn" onclick="backToLesson()">← Bumalik</button>
+            <h2 style="color: #667eea; margin-bottom: 20px;">Quiz Time! 📝</h2>
+            <div id="quizContainer"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="submitQuizBtn" class="btn" onclick="submitQuiz()">Submit Answers</button>
+                <div id="quizResult" class="score-display hidden"></div>
+            </div>
+        </div>
+
+        <!-- Game Play Page -->
+        <div id="gamePlayPage" class="content hidden">
+            <button class="back-btn" onclick="endGame()">← Bumalik</button>
+            <div class="game-container">
+                <div class="game-score">Score: <span id="gameScore">0</span></div>
+                <div id="gameContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/games.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
